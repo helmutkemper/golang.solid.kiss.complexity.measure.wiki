@@ -11,13 +11,13 @@ Por exemplo, o SQL Server tem o tipo **mssql.UniqueIdentifier**, mas, na verdade
 Veja o exemplo abaixo tirado de um parser de SQL para MongoDB.
 
 ```golang
-type Client struct {
+    type Client struct {
 	ID                      int
 	Phone                   sql.NullString
 	Email                   string
 	Password                string
 	UniqueID                mssql.UniqueIdentifier
-}
+    }
 ```
 
 Esse struct usa os tipos, não nativos do golang, **sql.NullString** e **mssql.UniqueIdentifier** para arquivar dados e isto deixa o código não portável.
@@ -39,7 +39,7 @@ Por exemplo, **sql.NullString** pode virar
 e **mssql.UniqueIdentifier** pode virar
  
 ```golang
-type UniqueIdentifier [16]byte
+    type UniqueIdentifier [16]byte
 ```
 
 Na prática, você vai montar um pequeno módulo seu com os tipos nativos e todos os dados vão passar por este módulo.
@@ -157,7 +157,7 @@ Ates de prosseguir, um problema de usar códigos de terceiros, são pequenos err
 Porém, **String** é reservado pelo golang, mas, o compilador vai aceitar a construção **String string** dentro do **struct**. 
 O problema disso é fato de todo tipo criado pelo desenvolvedor aceitar a função **func (el novoTipo) String() string {...}** como sendo uma função automática para converter o tipo em string, por exemplo, **fmt.Printf("%v", novoTipo)**.
 
-> **func (el novoTipo) String() string {...}** não tem ponteiro, ou seja, não pode ser **el \*novoTipo**
+> **func (el novoTipo) String() string {...}** não tem ponteiro, ou seja, não pode ser **func(el \*novoTipo)**
 
 Vamos fazer a mesma coisa do modo certo e explicar:
 
