@@ -155,7 +155,7 @@ Ates de prosseguir, um problema de usar códigos de terceiros, são pequenos err
 ```
 
 Porém, **String** é reservado pelo golang, mas, o compilador vai aceitar a construção **String string** dentro do **struct**. 
-O problema disso é fato de todo typo criado pelo desenvolvedor aceitar a função **func (el novoTipo) String() string {...}** como sendo uma função automática para converter o tipo em string, por exemplo, **fmt.Printf("%v", novoTipo)**.
+O problema disso é fato de todo tipo criado pelo desenvolvedor aceitar a função **func (el novoTipo) String() string {...}** como sendo uma função automática para converter o tipo em string, por exemplo, **fmt.Printf("%v", novoTipo)**.
 
 > **func (el novoTipo) String() string {...}** não tem ponteiro, ou seja, não pode ser **el \*novoTipo**
 
