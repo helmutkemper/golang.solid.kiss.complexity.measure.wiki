@@ -1,0 +1,1 @@
+Todo o conteúdo é baseado na licença Apache 2.0 e você é livre para fazer o que quiser com este conteúdo, dentro dos limites da licença e dando o crédito.
