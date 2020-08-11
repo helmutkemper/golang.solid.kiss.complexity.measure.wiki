@@ -74,22 +74,32 @@ Abaixo temos um exemplo simples de como escrever um parser personalizado JSon em
 A ideia básica é bem simples, você pode usar as funções nativas do Golang, ou pode reescrever em caso de necessidade para personalizar.
 
 ```golang
-    type Time struct {
-      time.Time
+  type Time struct {
+    time.Time
+  }
+
+  func (t Time) MarshalJSON() (data []byte, err error) {
+    var limit = time.Date(2000, time.January, 1, 0, 0, 0, 0, nil)
+    if t.Before( limit ) {
+      err = errors.New("invalid date")
+      return
     }
-    
-    func (t Time) MarshalJSON() ([]byte, error) {
-      return json.Marshal(t.Time.Unix())
+    return json.Marshal(t.Time.Unix())
+  }
+  
+  func (t *Time) UnmarshalJSON(data []byte) (err error) {
+    var limit = time.Date(2000, time.January, 1, 0, 0, 0, 0, nil)
+    var i int64
+    if err = json.Unmarshal(data, &i); err != nil {
+      return err
     }
-    
-    func (t *Time) UnmarshalJSON(data []byte) error {
-      var i int64
-      if err := json.Unmarshal(data, &i); err != nil {
-        return err
-      }
-      t.Time = time.Unix(i, 0)
-      return nil
+    t.Time = time.Unix(i, 0)
+    if t.Before( limit ) {
+      err = errors.New("invalid date")
+      return
     }
+    return
+  }
 ```
 
 Vamos ao exemplo prático: a nossa aplicação tem um módulo de cliente com as seguintes regras:
