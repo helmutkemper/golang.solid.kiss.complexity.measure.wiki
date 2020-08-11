@@ -143,7 +143,7 @@ Como o futuro é amanhã e estamos vivendo o hoje, basta fazer algo tipo
 
 Como você pode ver, foi simples e prático popular **client** com dados e inserir no banco. Claro, estamos falando de um sistema complexo com várias tabelas grandes.
 
-O problema, o código não é portável e agora estamos no futuro! Fechamos contrato com uma empresa muito grande, pagando muito bem, mas, a empresa usa um banco noSQL e você não lembra mais como esse código foi feito (isto é um exemplo bem real, acredite em mim!).
+**Problema:**, o código não é portável e agora estamos no futuro! Fechamos contrato com uma empresa muito grande, pagando muito bem, mas, a empresa usa um banco noSQL e você não lembra mais como esse código foi feito (isto é um exemplo bem real, acredite em mim!).
 
 Ates de prosseguir, um problema de usar códigos de terceiros, são pequenos erros, tipo, **sql.NullString** é na verdade
 
@@ -161,58 +161,61 @@ O problema disso é fato de todo tipo criado pelo desenvolvedor aceitar a funç�
 
 Vamos fazer a mesma coisa do modo certo e explicar:
 
-Primeiro você vai criar um módulo **client** na sua estrutura de código, mais ou menos assim:
+Primeiro você vai criar um módulo **client** seguindo a seguinte ideia, todo tipo customizado de terceiros deve poder ser substituído por um tipo nativo do Golang e vice versa. Porém, as vezes isso é complicado e você necessita de tipos complexos, então, quando isto acontecer, você deve criar um módulo intermediário com todos os tipos necessários. 
+
+Seguindo esta ideia, o tipo **mssql.UniqueIdentifier** é na verdade o tipo **[16]byte**, logo temos o código abaixo:
 
 ```golang
-    // este é um arquivo dentro do módulo client
-    type UniqueIdentifier [16]byte
-    
-    func(el *UniqueIdentifier) Set(value interface{}) {
-    
-      // faz a conversão de tipos
-      switch converted := value.(type) {
-      case nil:
-        *el = [16]byte{0x00}
-    
-      // todo: fazer outros tipos (int, uint, float, ...)
-      case int64:
-        b := make([]byte, 16)
-        binary.LittleEndian.PutUint64(b, uint64(converted))
-        for i := 0; i != 16; i += 1 {
-          el[i] = b[i]
-        }
-    
-      case string:
-        v, _ := strconv.Atoi(converted)
-        el.Set(int64(v))
-      }
-    }
-    
-    // apenas a função String() funciona de forma automática, Int64() é só para deixar 
-    // organizado
-    func(el UniqueIdentifier) Int64() int64 {
+// este é um arquivo dentro do módulo client
+  type UniqueIdentifier [16]byte
+  
+  func(el *UniqueIdentifier) Set(value interface{}) (err error) {
+  
+    // faz a conversão de tipos
+    switch converted := value.(type) {
+    case nil:
+      *el = [16]byte{0x00}
+  
+    case int64:
       b := make([]byte, 16)
+      binary.LittleEndian.PutUint64(b, uint64(converted))
       for i := 0; i != 16; i += 1 {
-        b[i] = el[i]
+        el[i] = b[i]
       }
-
-      // BigEndian e LittleEndian é a ordem como os bits são organizados, da direita para 
-      // a esqueda ou da esqueda para a direita
-      // Basta respeitar a mesma ordem para recuperar os dados
-      // Essa tecnica permite transformar qualquer dado em binário e arquivar.
-      return int64(binary.LittleEndian.Uint64(b))
+  
+    case string:
+      var v int
+      v, err = strconv.Atoi(converted)
+      err = el.Set(int64(v))
+  
+    default:
+      err = errors.New("invalid type")
     }
-    
-    // Eu sempre faço a função String() para ajudar na hora do debug
-    func(el UniqueIdentifier) String() string {
-      b := make([]byte, 16)
-      for i := 0; i != 16; i += 1 {
-        b[i] = el[i]
-      }
-      i := int64(binary.LittleEndian.Uint64(b))
-      return strconv.FormatInt(i, 10)
+  
+    return
+  }
+  
+  // apenas a função String() funciona de forma automática, Int64() deve ser feita
+  func(el UniqueIdentifier) Int64() int64 {
+    b := make([]byte, 16)
+    for i := 0; i != 16; i += 1 {
+      b[i] = el[i]
     }
+  
+    // BigEndian e LittleEndian é a ordem como os bits são organizados, da direita para
+    // a esqueda ou da esqueda para a direita
+    // Basta respeitar a mesma ordem para recuperar os dados
+    // Essa tecnica permite transformar qualquer dado em binário e arquivar.
+    return int64(binary.LittleEndian.Uint64(b))
+  }
+  
+  // Eu sempre faço a função String() para ajudar na hora do debug
+  func(el UniqueIdentifier) String() string {
+    return strconv.FormatInt(el.Int64(), 10)
+  }
 ```
+
+Basicamente, o código acima converte um tipo nativo no formato necessário para o SqlServer e vice versa, tornando o código portável.
 
 ```golang
     // este é um arquivo dentro do módulo client
@@ -233,7 +236,6 @@ Primeiro você vai criar um módulo **client** na sua estrutura de código, mais
         el.value = ""
         el.valid = false
     
-      // todo: fazer outros tipos (int, uint, float, ...)
       case int64:
         el.value = strconv.FormatInt(converted, 10)
     
