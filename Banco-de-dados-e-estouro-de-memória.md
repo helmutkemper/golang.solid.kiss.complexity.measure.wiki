@@ -94,6 +94,9 @@ ser copiado na pilha e depois a função vai ser chamada para receber e processa
 Isso vai fazer com que o mesmo dado passe a ocupar 2KB de memória e demore mais tempo
 para ser processado, pois, tem o tempo da cópia.
 
+Para pequenas quantidades de dados, sem problemas, porém, quando o dado é grande e a 
+memória pequena, a coisa pode complicar muito.
+
 ```golang
   package main
 
