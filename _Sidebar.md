@@ -1,1 +1,1 @@
-software é hoje uma subárea de todos os outros setores e se o software não crescer de forma organizada, o resto também não vai cresce.
+Caro desenvolvedor, tente vê o software como uma subárea de todos os outros setores e tenha em mente: se o software não crescer de forma organizada, o resto também não vai cresce.
