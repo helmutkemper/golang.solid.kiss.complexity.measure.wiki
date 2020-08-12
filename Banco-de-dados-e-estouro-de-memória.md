@@ -1,3 +1,9 @@
+> A vida tem duas regras básicas e se você não as entender, você não entendeu a vida:
+>
+> Tudo na vida, incluindo a própria vida é uma concessão de 24h e pode ser que você não tenha mais 24h, por isto, faça por onde merecer;
+>
+> Aconteça o que acontecer, siga em frente. Se foi algo ruim, fique triste, aprenda e siga em frente. Se foi algo bom, comemore, aprenda e siga em frente. Mas, sempre siga em frente.
+
 Este é um código perigoso, feito para consumir muita memória e travar o computador 
 inteiro por falta de memória.
 
