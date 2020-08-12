@@ -1,6 +1,8 @@
 Princípio do Aberto/Fechado - Você deve ser capaz de estender um comportamento de um 
 objeto sem a necessidade de o modificar.
 
+Esse texto começou [em **LSP - Liskov substitution principle**](https://github.com/helmutkemper/golang.solid.kiss.complexity.measure/wiki/6-LSP---Liskov-substitution-principle)
+
 Ou seja: basta fazer:
 
 ```golang
