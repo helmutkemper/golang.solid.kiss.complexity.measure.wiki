@@ -1,0 +1,1 @@
+software é hoje uma subárea de todos os outros setores e se o software não crescer de forma organizada, o resto também não vai cresce.
