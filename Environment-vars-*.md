@@ -1,4 +1,4 @@
-# Environment variables
+> Ignorância, quando não mata, dá a luz (filosofia de boteco)
 
 Dependendo de como os microsserviços são configurados, é comum o uso de environment vars 
 para configurar os serviços dentro do servidor de aplicação, porém, este pode ser um 
