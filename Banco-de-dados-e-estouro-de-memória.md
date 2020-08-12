@@ -165,11 +165,11 @@ está em:
 
 Meu pai sempre me dizia que pulo do gato não se ensina, pulo do gato se pega no ar, então
 não esqueça esta parte muito importante. Golang tem o conceito de **garbage colector** 
-para limpar memória e isto faz uma dado ficar na memória enquanto houver uma referência a 
+para limpar memória e isto faz o dado ficar na memória enquanto houver uma referência a 
 ele.
 
 Então, **bigSpaceInMemory = make([][]byte, 0)** mata a referência ao espaço de memória
-usado para arquivar **bigSpaceInMemory** e em seguida, **runtime.GC()** para toda a 
+usado para arquivar **bigSpaceInMemory** e em seguida, **runtime.GC()** faz parar toda a 
 execução do código para limpar toda a memória não usada de forma forçada.
 
 Isto é mais lento, mas, isto garante sempre o menor uso possível de memória, 
