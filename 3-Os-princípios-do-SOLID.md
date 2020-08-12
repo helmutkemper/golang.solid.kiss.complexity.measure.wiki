@@ -1,3 +1,5 @@
+> Seja bom em duas coisas, uma que as pessoas queiram paga e outra que te permita fazer a primeira.
+
 **SRP - Single responsibility principle**
 Princípio da Responsabilidade Única - Um objeto deve ter uma, e somente uma, responsabilidade para cuidar.
 
