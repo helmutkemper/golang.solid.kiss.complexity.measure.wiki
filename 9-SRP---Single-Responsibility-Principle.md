@@ -1,3 +1,5 @@
+> Nunca encontrei uma pessoa tão ignorante que não pudesse ter aprendido algo com sua ignorância. (Galileu Galilei - 15 de Fevereiro de 1564 a 8 de  Janeiro de 1642)
+
 Princípio da Responsabilidade Única - Um objeto deve ter uma, e somente uma, 
 responsabilidade para cuidar.
 
@@ -54,8 +56,8 @@ Veja um exemplo de código real:
   }
 ```
 
-Ela é uma função simples e faz algumas anotações de tempos de execuções, mas, você do 
-futuro estará muito cansado e vai demorar mais para entender para que serve cada linha
+Ela é uma função simples, faz algumas anotações de tempos de execuções, mas, você do 
+futuro estará muito cansado e vai demorar mais a entender para que serve cada linha
 da função, então, vamos refazer assim:
 
 ```golang
@@ -149,10 +151,10 @@ Já o bloco todo de código ficaria assim:
     }
 ```
 
-Cada função faz o que ela se propõe a fazer e somente o que ela se propõe a fazer e mais
-nada. Isto deixa o código fácil de entender por qualquer um, e o mesmo vale para um 
+Cada função faz o que ela se propõe a fazer, e somente o que ela se propõe a fazer, e nada 
+mais. Isto deixa o código fácil de entender por qualquer um, e o mesmo vale para um 
 objeto, onde nesse caso, o objeto seria o **Analytics** e a função única dele é gerar 
-análises de execução e somente só.
+análises de execução, e somente só.
 
 Porém, na vida real, nem sempre um objeto pode fazer uma coisa única, e quando isto 
 acontecer, esse objeto com várias responsabilidades deve ser um objeto cheio de objetos
@@ -175,7 +177,7 @@ fala que **BL** leva três ciclos de máquina para ser executado.
 Ou seja, a instrução assembly mais rápida de todas leva um ciclo de máquina para ser
 executada, e todas as outras instruções têm tempos múltiplos do tempo de máquina.
 
-Logo, se o núcleo estiver a 3.0GHz, uma chamada de função sem parâmetros sendo passados 
+Logo, se o núcleo estiver a 3.0GHz, uma chamada de função, sem parâmetros sendo passados, 
 leva 1uS (0.000001S), um acréscimo de tempo depressível para a maioria das aplicações.
 
 O grande resumo do que todos esses trabalhos querem dizer é: sempre escreva um código 
@@ -199,7 +201,7 @@ Eu gosto muito de discutir a forma de fazer as coisas com o
 [**Rodrigo Carneiro**](https://www.linkedin.com/in/rodrigoteoria/) pela experiência dele;
 
 Antes de começar um projeto, discuta as suas ideias de como implementar com os amigos e 
-colegas da área. Meu amigo [Dimi](https://www.linkedin.com/in/dimiantoni/) é fera nisso.
+colegas da área. Meu amigo [**Dimi**](https://www.linkedin.com/in/dimiantoni/) é fera nisso.
 
 Um dia, você vai participar de um projeto super longo e não vai ter medo de mudanças. 
 Nesse dia, você vai ter conseguido.
