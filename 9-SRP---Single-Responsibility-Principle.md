@@ -8,8 +8,8 @@ Minha dica é, deixe o código fluir e faça ele funcionar, depois, revise.
 
 Basicamente, o **SRP - Single responsibility principle** diz para você dividir as funções
 e os objetos de modo a cada um deles ser responsável apenas por uma coisa. Já o trabalho 
-**Cognitive Complexity** do **Sr Thomas J. McCabe** e o **Kiss - Keep It Stupid Simple / 
-Keep It Simple, Stupid!** complementam a visão do **Uncle Bob** te dizendo para deixar as 
+[**Cognitive Complexity**](http://www.literateprogramming.com/mccabe.pdf) do **Sr Thomas J. McCabe** e o **Kiss - Keep It Stupid Simple / 
+Keep It Simple, Stupid!** complementam a visão do [**Uncle Bob**](http://www.cleancoder.com/products) te dizendo para deixar as 
 funções pequenas e fáceis de entender.
 
 Veja um exemplo de código real:
@@ -175,7 +175,7 @@ fala que **BL** leva três ciclos de máquina para ser executado.
 Ou seja, a instrução assembly mais rápida de todas leva um ciclo de máquina para ser
 executada, e todas as outras instruções têm tempos múltiplos do tempo de máquina.
 
-Logo, se o núcleo estiver a 3.0MHz, uma chamada de função sem parâmetros sendo passados 
+Logo, se o núcleo estiver a 3.0GHz, uma chamada de função sem parâmetros sendo passados 
 leva 1uS (0.000001S), um acréscimo de tempo depressível para a maioria das aplicações.
 
 O grande resumo do que todos esses trabalhos querem dizer é: sempre escreva um código 
