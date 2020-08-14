@@ -10,6 +10,6 @@ Apenas não desista!
 
 **Atualizações:**
 
-**13/08/2020** - 9 SRP Single Responsibility Principle
-
 **14/08/2020** - Organize a lógica booleana
+
+**13/08/2020** - 9 SRP Single Responsibility Principle
