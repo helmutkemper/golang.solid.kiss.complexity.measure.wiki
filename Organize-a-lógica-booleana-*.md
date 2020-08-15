@@ -85,8 +85,8 @@ A ideia básica é sempre a mesma, deixe o código mais fácil de ser entendido 
 ### Ponteiros contidos em struct
 
 O tipo **Volume** do projeto [**Moby**](https://github.com/moby/moby) tem dentro dele um
-ponteiro para o tipo **UsageData**, e todo ponteiro, quando é usado, tem valor **nil** e
-deve **SEMPRE** ser testado para **nil**, ou as vezes o código vai funcionar, as vezes
+ponteiro para o tipo **UsageData**, e todo ponteiro, quando não é usado, tem valor **nil** e
+deve **SEMPRE** ser testado para **nil**, ou as vezes, o código vai funcionar, as vezes
 vai travar.
 
 ```Golang
