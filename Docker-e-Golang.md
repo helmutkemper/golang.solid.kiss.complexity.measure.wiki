@@ -484,4 +484,6 @@ docker run --rm --name test -d golang:alpine3.12 tail -f /dev/null
 docker exec -it test sh
 ```
 
+> Cuidado com o **--rm**, ele vai remover o container quando você sair dele.
+
 Boa Sorte!
