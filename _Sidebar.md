@@ -10,6 +10,8 @@ Apenas não desista!
 
 **Atualizações:**
 
+**24/08/2020** - Docker e Golang
+
 **14/08/2020** - Organize a lógica booleana
 
 **13/08/2020** - 9 SRP Single Responsibility Principle
