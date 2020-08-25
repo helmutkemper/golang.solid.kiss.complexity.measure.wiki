@@ -10,6 +10,8 @@ Apenas não desista!
 
 **Atualizações:**
 
+**25/08/2020** - Struct e Tags
+
 **24/08/2020** - Docker e Golang
 
 **14/08/2020** - Organize a lógica booleana
