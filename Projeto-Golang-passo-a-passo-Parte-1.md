@@ -1,5 +1,3 @@
-# Projeto Golang passo a passo
-
 Pessoal, a ideia desse texto é fazer um projeto Golang passo a passo, o mais próximo 
 possível de como ele ocorre no dia a dia, com novas regras no meio do projeto e regras já 
 definidas mudando do nada.
