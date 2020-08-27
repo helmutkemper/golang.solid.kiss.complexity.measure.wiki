@@ -10,6 +10,8 @@ Apenas não desista!
 
 **Atualizações:**
 
+**27/08/2020** - Projeto Golang Parte 1
+
 **25/08/2020** - Struct e Tags
 
 **24/08/2020** - Docker e Golang
