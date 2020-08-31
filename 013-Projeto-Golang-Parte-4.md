@@ -210,3 +210,5 @@ func (el *Mockups)GetStretchByOrigin(
   return
 }
 ```
+
+> Várias interfaces pequenas funcionam melhor do que uma interface única, não se esqueça.
