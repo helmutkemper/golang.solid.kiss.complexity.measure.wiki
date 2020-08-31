@@ -139,5 +139,5 @@ adicionado ou alterado.
 
 Por isto, não estranhe nos códigos o uso de **sync.Mutex**, mesmo quando desnecessário.
 
-Lembre-se: escrava o código como **se houvesse amanhã**, pois, provavelmente, será você o 
+**Lembre-se:** escrava o código como **se houvesse amanhã**, pois, provavelmente, será você o 
 encarregado de fazer mudanças as pressas em um código que você nem lembra mais se existe.
