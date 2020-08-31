@@ -18,8 +18,7 @@ ele exclamou algo tipo: você está copiando as técnicas lá da empresa... e eu
 expliquei, isto é orientação a objeto e está descrito em livros.
 
 **Um bom código tem as funções isoladas em camadas, e uma camada deve poder ser 
-substituída por outra camada compatível sem risco ao funcionamento do sistema, e a forma 
-de fazer isto é entender a interface usada como contrato de código.**
+substituída por outra camada compatível sem risco ao funcionamento do sistema.**
 
 Nossa fonte de dados, tem as funções iniciais abaixo:
 ```golang
@@ -75,7 +74,7 @@ no código.
 
 Perceba: **exatamente** é uma parte bem importante do processo. Os nomes das funções, 
 parâmetros de entrada e saída devem ser idênticos para todas as funções, sem exceção, ou 
-a coesão da interface será perdida e o Golang vai dar erro.
+a coesão da interface será perdida e o Golang vai acusar erro.
 
 Feito isto, vamos testar:
 ```golang
@@ -114,6 +113,11 @@ qualquer tecnologia a disposição, basta o objeto ter as mesmas funções do ca
 
 ```golang
   var tds testDataSourceInterface.TestDataSourceInterface
+```
+
+**tds** recebe o ponteiro do objeto, compatível com a interface, a ser usado.
+
+```golang
   tds = &testDataSource.TestDataSource{}
 ```
 
