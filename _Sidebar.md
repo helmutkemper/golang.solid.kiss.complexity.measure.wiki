@@ -10,6 +10,8 @@ Apenas não desista!
 
 **Atualizações:**
 
+**31/08/2020** - Projeto Golang Parte 4
+
 **31/08/2020** - Projeto Golang Parte 3
 
 **27/08/2020** - Projeto Golang Parte 2
